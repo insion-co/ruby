@@ -15,13 +15,13 @@ concurrency:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
         ruby-version:
-          - "3.3"
-          - "3.5"
+          - "3.3.12"
+          - "3.4.11"
 
     steps:
       - name: Check out repository
@@ -40,7 +40,7 @@ jobs:
         run: bundle exec rake test
 
   package:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
       - name: Check out repository
@@ -49,7 +49,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.3"
+          ruby-version: "3.3.12"
           bundler-cache: true
 
       - name: Build gem
